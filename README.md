@@ -16,6 +16,28 @@ Komari Agent is a server monitoring agent that reports system metrics (CPU, memo
 
 ---
 
+## 🚀 Quick Copy
+
+> **⚠️ Configure these before running:**
+> - `-e` → your panel WebSocket endpoint
+> - `--auto-discovery` → your auto-discovery key (generated in panel settings)
+
+```bash
+bash <(curl -sL https://raw.githubusercontent.com/komari-monitor/komari-agent/refs/heads/main/install.sh) \
+  -e https://your.domain.com \
+  --auto-discovery yourdiscoverykey \
+  --disable-web-ssh \
+  --disable-auto-update \
+  --interval 5 \
+  --max-retries 5 \
+  --reconnect-interval 10 \
+  --info-report-interval 15 \
+  --install-version 1.2.0 \
+  --month-rotate 1
+```
+
+---
+
 ## `install.sh` Parameters
 
 The `install.sh` script handles downloading, installing, and configuring the agent as a system service.
@@ -25,18 +47,19 @@ The `install.sh` script handles downloading, installing, and configuring the age
 | `--install-dir <path>` | `/opt/komari` (Linux) / `/usr/local/komari` (macOS) | Installation directory for the agent binary |
 | `--install-service-name <name>` | `komari-agent` | Custom systemd/init service name |
 | `--install-ghproxy <url>` | _(none — direct)_ | GitHub release download proxy URL (e.g. `https://ghproxy.com`) |
-| `--install-version <ver>` | `latest` | Specific agent version tag to install (e.g. `v1.0.70`) |
+| `--install-version <ver>` | `latest` | Specific agent version tag to install (e.g. `1.2.12`) |
 
 **Any other arguments** are passed through to the `komari-agent` binary directly (see Agent Parameters below).
 
 ### Example
 
 ```bash
-# Install latest version with custom directory and proxy
+# Install version 1.2.11 with custom directory and proxy
 curl -fsSL https://raw.githubusercontent.com/deedeenoone/komari-agent-fix-version/main/install.sh \
   | bash -s -- \
     --install-dir /opt/my-agent \
     --install-service-name my-agent \
+    --install-version 1.2.11 \
     --install-ghproxy https://ghproxy.com \
     --endpoint wss://panel.example.com \
     --token my-secret-token
@@ -222,7 +245,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/deedeenoone/komari-agent-fix
 bash <(curl -fsSL https://raw.githubusercontent.com/deedeenoone/komari-agent-fix-version/main/install.sh) \
   --install-dir /opt/komari \
   --install-service-name komari \
-  --install-version v1.0.70 \
+  --install-version 1.2.11 \
   --install-ghproxy https://ghproxy.com \
   -t YOUR_TOKEN \
   -e wss://YOUR_PANEL/ws \
